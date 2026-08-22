@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>导航</title>
+    <!-- 使用 Google Material Symbols 图标库 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,1" />
+    <style>
+        /* 全局重置与样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 20px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(145deg, #f0f2f5 0%, #ffffff 100%);
+        }
+
+        .container {
+            max-width: 720px;
+            width: 100%;
+        }
+
+        /* 头部 */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding: 16px 0 8px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e2a3a;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e5fc7, #7bafff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #5a6a7e;
+            font-size: 15px;
+            margin-top: 6px;
+            opacity: 0.8;
+        }
+
+        /* 网格卡片布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border-radius: 20px;
+            padding: 18px 10px 14px;
+            text-align: center;
+            text-decoration: none;
+            color: #1e2a3a;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            word-break: break-word;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.18);
+            border-color: #b0cfe8;
+        }
+
+        .card:active {
+            transform: scale(0.96);
+            transition-duration: 0.06s;
+        }
+
+        /* 卡片图标 (使用 Material Symbols) */
+        .card .icon {
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 2px;
+            color: #2d5f9e;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+            transition: color 0.2s;
+        }
+
+        .card:hover .icon {
+            color: #1e5fc7;
+        }
+
+        .card .name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a2634;
+            letter-spacing: 0.3px;
+        }
+
+        .card .desc {
+            font-size: 11px;
+            color: #7a8a9e;
+            opacity: 0.7;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 特殊分类或分割线 */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 24px 0 14px 6px;
+            padding-left: 10px;
+            border-left: 4px solid #3a7abf;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title span {
+            background: #eef3f9;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #3a5a7a;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            margin: 8px 0 18px;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #8a9aa8;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            padding-top: 22px;
+            width: 100%;
+        }
+
+        /* 暗色模式适配 */
+        @media (prefers-color-scheme: dark) {
+            body { background: #1c2128; background: linear-gradient(145deg, #161a1f, #1e242b); }
+            .header h1 { background: linear-gradient(135deg, #5a9aff, #aac3ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+            .header p { color: #9aabbd; }
+            .card {
+                background: rgba(30, 35, 42, 0.75);
+                border-color: rgba(255,255,255,0.06);
+                color: #e4ecf5;
+            }
+            .card:hover { background: rgba(40, 48, 58, 0.9); border-color: #4a6a8a; }
+            .card .name { color: #eef2f6; }
+            .card .desc { color: #8a9aaa; }
+            .card .icon { color: #7aafff; }
+            .card:hover .icon { color: #aac3ff; }
+            .section-title { color: #c8d6e5; border-left-color: #5a9aff; }
+            .section-title span { background: #2a3542; color: #b0c8e0; }
+            .footer { color: #6a7a8a; border-top-color: rgba(255,255,255,0.04); }
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 500px) {
+            .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+            .card { padding: 14px 8px 12px; }
+            .card .icon { font-size: 30px; }
+            .card .name { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>云游戏</h1>
+            <p>部分需要排队与客户端登录</p>
+        </div>
+
+        <!-- 网格卡片区：游戏 -->
+        <div class="grid">
+            <!-- 云游戏秒玩 (腾讯先锋) -->
+            <a href="https://m.gamer.qq.com/v2/mc" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">cloud</span>
+                <div class="name">云游戏秒玩</div>
+                <div class="desc">腾讯先锋</div>
+            </a>
+
+            <!-- 王者荣耀 -->
+            <a href="https://m.gamer.qq.com/v2/game/bzjrd6yf5hqif3dj?sid=cqlk45aeik56mjh5sv70&channel_tag" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">crown</span>
+                <div class="name">王者荣耀</div>
+                <div class="desc">5v5 公平对战</div>
+            </a>
+
+            <!-- 蛋仔派对 -->
+            <a href="https://act.ds.163.com/e19ec56fb667e6fa/unite?appKey=u5&pkgName=com.netease.party&unite=1" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">egg</span>
+                <div class="name">蛋仔派对</div>
+                <div class="desc">网易 潮玩休闲</div>
+            </a>
+
+            <!-- 迷你世界 -->
+            <a href="https://www.9game.cn/yungame/p/lxl?gameId=579549&iscg=2&ch=SO_152" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">cabin</span>
+                <div class="name">母牛世界</div>
+                <div class="desc">9game 云游戏</div>
+            </a>
+
+            <!-- 我的世界 -->
+            <a href="https://mc.js.cool" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">grass</span>
+                <div class="name">我的世界</div>
+                <div class="desc">mc.js.cool</div>
+            </a>
+
+            <!-- 沙盒游戏 (bloxd.io) -->
+            <a href="https://bloxd.io" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">landscape</span>
+                <div class="name">沙盒游戏</div>
+                <div class="desc">bloxd.io</div>
+            </a>
+
+            <!-- 三角洲行动 -->
+            <a href="https://m.gamer.qq.com/v2/game/he8idhfqgjbbyrmv?sid=crpq0tv45lpivnnfqleg&channel_tag=wxgame0Fch001&wx_fullscreen_orientation=1&tdmdata=eyJvcGVuaWQiOiJvdk5pUDFpMXFFVmhDbFBzMzN5REhtb3hWWmY0Iiwibm90aWNlaWQiOjAsImFjdGlkIjoiMCIsInNzaWQiOjAsImxpdmVpZCI6IiIsImNnYW1ldHlwZSI6MH0&ssid=0" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">sports_score</span>
+                <div class="name">三角洲行动</div>
+                <div class="desc">战术射击</div>
+            </a>
+
+            <!-- 暗区突围 -->
+            <a href="https://m.gamer.qq.com/v2/game/97594?channel_tag=mcgame0Fshare" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">target</span>
+                <div class="name">暗区突围</div>
+                <div class="desc">硬核射击</div>
+            </a>
+
+            <!-- 植物大战僵尸 -->
+            <a href="http://wss.jspvz.com/plantsvszombies.htm" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">local_florist</span>
+                <div class="name">植物大战僵尸</div>
+                <div class="desc">经典塔防</div>
+            </a>
+
+            <!-- 云手机 (中国移动) -->
+            <a href="https://cloud.139.com" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">smartphone</span>
+                <div class="name">云手机</div>
+                <div class="desc">cloud.139.com</div>
+            </a>
+        </div>
+
+        <!-- 第二组：平台与视频 -->
+        <div class="section-title">
+            awa
+            <span>更多</span>
+        </div>
+        <div class="grid">
+            <a href="https://www.douyin.com/?is_from_mobile_home=1&recommend=1" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">music_note</span>
+                <div class="name">抖音</div>
+                <div class="desc">短视频</div>
+            </a>
+            <a href="https://www.3699.cc/" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">stadia_controller</span>
+                <div class="name">3699小游戏</div>
+                <div class="desc">小游戏合集</div>
+            </a>
+            <a href="http://h.4399.com/" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">sports_esports</span>
+                <div class="name">4399小游戏</div>
+                <div class="desc">h.4399.com</div>
+            </a>
+            <a href="http://h.7k7k.com" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">gamepad</span>
+                <div class="name">7k7k小游戏</div>
+                <div class="desc">h.7k7k.com</div>
+            </a>
+            <a href="https://www.baidu.com/" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">search</span>
+                <div class="name">百度</div>
+                <div class="desc">搜索引擎</div>
+            </a>
+            <a href="https://m.huya.com/" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">live_tv</span>
+                <div class="name">虎牙直播</div>
+                <div class="desc">游戏直播</div>
+            </a>
+            <a href="https://m.v.qq.com/" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">movie</span>
+                <div class="name">腾讯视频</div>
+                <div class="desc">m.v.qq.com</div>
+            </a>
+            <a href="https://www.91.com" class="card" target="_blank" rel="noopener noreferrer">
+                <span class="icon material-symbols-outlined">explore</span>
+                <div class="name">hao123导航</div>
+                <div class="desc">www.91.com</div>
+            </a>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <span>点击卡片即可跳转 · 所有链接均来自您提供的列表</span>
+        </div>
+    </div>
+
+    <!-- 控制台提示 -->
+    <script>
+        (function() {
+            console.log('🎮 游戏导航已加载，点击卡片即可跳转。图标使用 Google Material Symbols。');
+        })();
+    </script>
+</body>
+  </html>
